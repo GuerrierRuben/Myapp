@@ -46,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
           children: [
             const Icon(Icons.security, size: 80, color: Colors.white),
             const SizedBox(height: 10),
-            const Text("DCLIC SECURE APP", style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.bold)),
+            const Text("BENAPP", style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.bold)),
           ],
         ),
       ),
@@ -233,7 +233,7 @@ class _SignupPageState extends State<SignupPage> {
   }
 }
 
-// --- 4. VIRTUAL KEYBOARD  ---
+// --- 4. VIRTUAL KEYBOARD ---
 class VirtualKeyboard extends StatelessWidget {
   final Function(String) onKeyTap;
   final VoidCallback onBackspace;
@@ -246,7 +246,6 @@ class VirtualKeyboard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 20, top: 10),
       child: Column(
         children: [
-          // Liy chif yo (0-9)
           _buildRow("1234567890".split(''), isDigit: true),
           const SizedBox(height: 5),
           _buildRow("QWERTYUIOP".split('')),
@@ -287,7 +286,7 @@ class VirtualKeyboard extends StatelessWidget {
   );
 }
 
-// --- 5. HOME PAGE ---
+// --- 5. HOME PAGE (San Logout) ---
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
   @override
@@ -295,11 +294,15 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Paj Akèy"),
-        actions: [
-          IconButton(icon: const Icon(Icons.logout), onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginPage()))),
-        ],
+        // Mwen retire "actions" ki te gen bouton Logout la
       ),
-      body: const Center(child: Text("Ou konekte avèk siksè!")),
+      body: const Center(
+        child: Text(
+          "Byenvini nan aplikasyon an!\nOu konekte avèk siksè.",
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+        ),
+      ),
     );
   }
 }
